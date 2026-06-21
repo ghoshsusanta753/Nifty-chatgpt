@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Susanta V21 VIX Calculator</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+.header{
+    background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    padding:25px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+
+.header h1{
+    margin:0;
+    font-size:30px;
+}
+
+.container{
+    max-width:600px;
+    margin:auto;
+    padding:15px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    margin-bottom:8px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    background:#10b981;
+    border:none;
+    border-radius:15px;
+    color:white;
+    font-size:18px;
+    margin-top:20px;
+}
+
+.result{
+    margin-top:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table td,.table th{
+    border:1px solid #334155;
+    padding:8px;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>Susanta V21</h1>
+<p>NIFTY VIX Expected Move Calculator</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<label>NIFTY Spot</label>
+<input type="number" id="spot">
+
+<label>India VIX</label>
+<input type="number" id="vix">
+
+<label>Mode</label>
+
+<select id="days">
+
+<option value="5">5 Trading Days Left</option>
+<option value="4">4 Trading Days Left</option>
+<option value="3">3 Trading Days Left</option>
+<option value="2">2 Trading Days Left</option>
+<option value="1">1 Trading Day Left</option>
+<option value="0">Same Day Expiry</option>
+
+</select>
+
+<label>POP</label>
+
+<select id="pop">
+
+<option value="95">95%</option>
+<option value="90">90%</option>
+<option value="85">85%</option>
+<option value="80">80%</option>
+
+</select>
+
+<button onclick="calculate()">
+Calculate
+</button>
+
+<div class="result" id="result">
+Waiting...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Divisor Table</h2>
+
+<table class="table">
+
+<tr>
+<th>Days</th>
+<th>95%</th>
+<th>90%</th>
+<th>85%</th>
+<th>80%</th>
+</tr>
+
+<tr>
+<td>5</td>
+<td>5.5</td>
+<td>6</td>
+<td>6.5</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>6</td>
+<td>6.5</td>
+<td>7</td>
+<td>7.5</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>7</td>
+<td>7.5</td>
+<td>8</td>
+<td>8.5</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+</tr>
+
+<tr>
+<td>1</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+</tr>
+
+<tr>
+<td>Same Day</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let spot=parseFloat(document.getElementById("spot").value);
+
+let vix=parseFloat(document.getElementById("vix").value);
+
+let days=document.getElementById("days").value;
+
+let pop=document.getElementById("pop").value;
+
+let divisor=0;
+
+if(days=="5"){
+
+if(pop=="95") divisor=5.5;
+if(pop=="90") divisor=6;
+if(pop=="85") divisor=6.5;
+if(pop=="80") divisor=7;
+
+}
+
+if(days=="4"){
+
+if(pop=="95") divisor=6;
+if(pop=="90") divisor=6.5;
+if(pop=="85") divisor=7;
+if(pop=="80") divisor=7.5;
+
+}
+
+if(days=="3"){
+
+if(pop=="95") divisor=7;
+if(pop=="90") divisor=7.5;
+if(pop=="85") divisor=8;
+if(pop=="80") divisor=8.5;
+
+}
